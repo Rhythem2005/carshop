@@ -1,10 +1,13 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useState, useCallback } from "react";
 import {
-  Search, ShoppingCart, User, Zap, ArrowRight, Bell,
-  Trophy, Star, Truck, Shield, Flame, ChevronRight,
+  Zap, ArrowRight, Bell,
+  Trophy, Star, Truck, Shield, Flame,
   Sparkles, TrendingUp, Users, Package,
 } from "lucide-react";
+import Navbar from "../components/Navbar";
+import Hero from "../components/Hero";
+import Footer from "../components/Footer";
 
 /* ══════════════════════════════════════════
    SECURITY NOTES:
@@ -64,94 +67,11 @@ const GlobalStyles = () => (
   </style>
 );
 
-/* ─────────────── CANVAS PARTICLE FIELD ─────────────── */
-const ParticleCanvas = () => {
-  const canvasRef = useRef(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    let animId;
-
-    const resize = () => {
-      canvas.width  = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-    };
-    resize();
-
-    const NUM = 55;
-    /* Particles contain only numeric/boolean primitives — no user data */
-    const particles = Array.from({ length: NUM }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: Math.random() * 1.8 + 0.4,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      alpha: Math.random() * 0.5 + 0.15,
-    }));
-
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      /* Draw connection lines */
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 110) {
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(250,204,21,${0.06 * (1 - dist / 110)})`;
-            ctx.lineWidth = 0.6;
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.stroke();
-          }
-        }
-      }
-
-      /* Draw dots */
-      particles.forEach((p) => {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(250,204,21,${p.alpha})`;
-        ctx.fill();
-
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > canvas.width)  p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-      });
-
-      animId = requestAnimationFrame(draw);
-    };
-
-    draw();
-
-    const ro = new ResizeObserver(resize);
-    ro.observe(canvas);
-
-    return () => {
-      cancelAnimationFrame(animId);
-      ro.disconnect();
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="absolute inset-0 w-full h-full pointer-events-none"
-    />
-  );
-};
-
 /* ─────────────── TICKER ─────────────── */
 const TICKER_ITEMS = Object.freeze([
-  "Die-Cast Cars","RC Racers","Limited Drops","LED Kits",
-  "Collectibles","Racing Tracks","Spin & Win","Play & Earn",
-  "Free Shipping","Premium Quality",
+  "Die-Cast Cars", "RC Racers", "Limited Drops", "LED Kits",
+  "Collectibles", "Racing Tracks", "Spin & Win", "Play & Earn",
+  "Free Shipping", "Premium Quality",
 ]);
 
 const Ticker = () => {
@@ -173,260 +93,12 @@ const Ticker = () => {
   );
 };
 
-/* ─────────────── NAVBAR ─────────────── */
-const NAV_LINKS = Object.freeze(["Home","Shop","Categories","About","Contact"]);
-
-const Navbar = () => (
-  <nav
-    role="navigation"
-    aria-label="Main navigation"
-    className="flex items-center justify-between px-10 py-5 sticky top-0 z-50 bg-[#0b0b0d]/90 backdrop-blur-xl border-b border-white/5"
-  >
-    <div className="flex items-center gap-3">
-      <motion.div
-        animate={{ rotate: [0, 8, -8, 0] }}
-        transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
-        className="bg-yellow-400 text-black p-2 rounded-lg flex items-center justify-center"
-        aria-hidden="true"
-      >
-        <Zap size={18} fill="black" />
-      </motion.div>
-      <span className="text-2xl font-black tracking-widest select-none">TORQON</span>
-    </div>
-
-    <div className="hidden md:flex gap-10 text-sm font-medium tracking-wide text-gray-400">
-      {NAV_LINKS.map((link) => (
-        <a
-          key={link}
-          href="#"
-          className="hover:text-yellow-400 transition-colors duration-200 relative group"
-          onClick={(e) => e.preventDefault()}
-        >
-          {link}
-          <span className="absolute -bottom-1 left-0 w-0 h-px bg-yellow-400 group-hover:w-full transition-all duration-300" />
-        </a>
-      ))}
-    </div>
-
-    <div className="flex items-center gap-5 text-gray-400">
-      {([Search, ShoppingCart, User] ).map((Icon, i) => (
-        <motion.button
-          key={i}
-          whileHover={{ scale: 1.18 }}
-          whileTap={{ scale: 0.92 }}
-          aria-label={["Search","Cart","Profile"][i]}
-          className="hover:text-yellow-400 transition-colors duration-200 relative"
-        >
-          <Icon size={20} />
-          {i === 1 && (
-            <motion.span
-              animate={{ scale: [1, 1.25, 1] }}
-              transition={{ repeat: Infinity, duration: 2.2 }}
-              className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-yellow-400 rounded-full text-black text-[10px] font-black flex items-center justify-center"
-              aria-label="3 items in cart"
-            >
-              3
-            </motion.span>
-          )}
-        </motion.button>
-      ))}
-    </div>
-  </nav>
-);
-
-/* ─────────────── HERO ─────────────── */
-const HeroRing = ({ size, duration, reverse, opacity, dashed }) => (
-  <motion.div
-    aria-hidden="true"
-    className="absolute top-1/2 left-1/2 rounded-full pointer-events-none"
-    style={{
-      width: size, height: size,
-      marginLeft: -size / 2, marginTop: -size / 2,
-      border: `1px ${dashed ? "dashed" : "solid"} rgba(250,204,21,${opacity})`,
-    }}
-    animate={{ rotate: reverse ? -360 : 360 }}
-    transition={{ repeat: Infinity, duration, ease: "linear" }}
-  />
-);
-
-/* Speed-line SVG — purely decorative, all values are numeric constants */
-const SpeedLines = () => (
-  <svg
-    aria-hidden="true"
-    className="absolute inset-0 w-full h-full pointer-events-none opacity-25"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    {[
-      [200,120,420,118],[180,160,350,157],[220,200,460,199],
-      [150,240,380,238],[200,280,500,279],[160,320,340,318],
-      [240,360,480,360],[130,400,310,397],[250,440,530,438],
-    ].map(([x1,y1,x2,y2], i) => (
-      <motion.line
-        key={i}
-        x1={`${x1}`} y1={`${y1}`} x2={`${x2}`} y2={`${y2}`}
-        stroke="rgba(250,204,21,0.6)"
-        strokeWidth="1"
-        strokeLinecap="round"
-        initial={{ pathLength: 0, opacity: 0 }}
-        animate={{ pathLength: [0, 1, 0], opacity: [0, 0.8, 0] }}
-        transition={{
-          repeat: Infinity,
-          duration: 2.4,
-          delay: i * 0.27,
-          ease: "easeInOut",
-        }}
-      />
-    ))}
-  </svg>
-);
-
-/* Central animated emblem replacing the car image */
-const HeroEmblem = () => (
-  <div className="relative w-48 h-48 mx-auto mb-10 flex items-center justify-center" aria-hidden="true">
-    {/* Outer spinning ring */}
-    <div className="absolute inset-0 rounded-full border-2 border-yellow-400/30 border-dashed spin-slow" />
-    {/* Middle ring */}
-    <div className="absolute inset-4 rounded-full border border-yellow-400/50 spin-rev" />
-    {/* Glow core */}
-    <motion.div
-      className="absolute inset-8 rounded-full bg-yellow-400/10 breathe"
-      animate={{ boxShadow: [
-        "0 0 20px 4px rgba(250,204,21,0.2)",
-        "0 0 50px 16px rgba(250,204,21,0.45)",
-        "0 0 20px 4px rgba(250,204,21,0.2)",
-      ]}}
-      transition={{ repeat: Infinity, duration: 2.6 }}
-    />
-    {/* Icon center */}
-    <motion.div
-      animate={{ rotate: [0, 10, -10, 0], scale: [1, 1.06, 1] }}
-      transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
-      className="relative z-10 bg-yellow-400 rounded-2xl p-5"
-    >
-      <Zap size={36} fill="black" color="black" />
-    </motion.div>
-
-    {/* Orbiting dot 1 */}
-    <motion.div
-      className="absolute w-3 h-3 rounded-full bg-yellow-400"
-      style={{ top: "50%", left: "50%", marginTop: -6, marginLeft: -6 }}
-      animate={{ rotate: 360 }}
-      transition={{ repeat: Infinity, duration: 4, ease: "linear" }}
-      /* Use a wrapper technique so the dot orbits the center */
-    >
-      <motion.div
-        className="w-3 h-3 rounded-full bg-yellow-400"
-        style={{ position: "absolute", top: 0, left: 0, transformOrigin: "-68px 6px" }}
-        animate={{ rotate: 360 }}
-        transition={{ repeat: Infinity, duration: 4, ease: "linear" }}
-      />
-    </motion.div>
-
-    {/* Orbiting dot 2 */}
-    <motion.div
-      className="absolute top-1/2 left-1/2"
-      style={{ marginTop: -4, marginLeft: -4 }}
-      animate={{ rotate: -360 }}
-      transition={{ repeat: Infinity, duration: 7, ease: "linear" }}
-    >
-      <div
-        className="w-2.5 h-2.5 rounded-full bg-white/60"
-        style={{ transformOrigin: "-90px 5px", transform: "translateX(-90px)" }}
-      />
-    </motion.div>
-  </div>
-);
-
-const Hero = () => (
-  <section
-    className="relative flex flex-col items-center text-center px-6 pt-20 pb-24 overflow-hidden min-h-[92vh] justify-center"
-    aria-label="Hero section"
-  >
-    {/* Particle field */}
-    <ParticleCanvas />
-    {/* Speed lines */}
-    <SpeedLines />
-
-    {/* Rings — increasing visibility */}
-    <HeroRing size={320}  duration={22} reverse={false} opacity={0.20} dashed={false} />
-    <HeroRing size={500}  duration={30} reverse={true}  opacity={0.14} dashed={true}  />
-    <HeroRing size={700}  duration={40} reverse={false} opacity={0.09} dashed={false} />
-    <HeroRing size={900}  duration={55} reverse={true}  opacity={0.06} dashed={true}  />
-
-    {/* Central warm glow */}
-    <div
-      aria-hidden="true"
-      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full pointer-events-none"
-      style={{ background: "radial-gradient(circle,rgba(250,204,21,0.1) 0%,transparent 70%)" }}
-    />
-
-    {/* Emblem */}
-    <motion.div
-      initial={{ opacity: 0, scale: 0.7 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.7, ease: "easeOut" }}
-    >
-      <HeroEmblem />
-    </motion.div>
-
-    {/* Text */}
-    <motion.div
-      initial={{ opacity: 0, y: 34 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.85, delay: 0.25 }}
-      className="relative z-10"
-    >
-      <span className="inline-block px-5 py-2 rounded-full border border-yellow-400/40 text-yellow-400 text-xs font-semibold tracking-widest uppercase mb-8">
-        Premium Automotive Collection
-      </span>
-
-      <h1 className="text-6xl md:text-8xl font-black leading-none tracking-tighter mb-6">
-        <span className="text-white">Drive Your</span>
-        <br />
-        <span className="grad-move">Imagination</span>
-      </h1>
-
-      <p className="text-gray-400 text-lg md:text-xl mb-12 max-w-xl mx-auto">
-        RC Racers · Die-Cast Collectors · Limited Drops
-      </p>
-
-      <div className="flex gap-4 flex-wrap justify-center">
-        <motion.button
-          whileHover={{ scale: 1.06 }}
-          whileTap={{ scale: 0.95 }}
-          className="px-8 py-4 rounded-xl bg-yellow-400 text-black font-bold text-sm tracking-wide hover:bg-yellow-300 transition-colors flex items-center gap-2"
-        >
-          Shop Now <ArrowRight size={16} />
-        </motion.button>
-        <motion.button
-          whileHover={{ scale: 1.06 }}
-          whileTap={{ scale: 0.95 }}
-          className="px-8 py-4 rounded-xl border border-yellow-400/50 text-yellow-400 font-bold text-sm tracking-wide hover:bg-yellow-400/10 transition-colors"
-        >
-          Play & Earn
-        </motion.button>
-      </div>
-
-      {/* Scroll hint */}
-      <motion.div
-        animate={{ y: [0, 8, 0] }}
-        transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-        className="mt-16 flex flex-col items-center gap-2 text-gray-600"
-        aria-hidden="true"
-      >
-        <div className="w-px h-10 bg-gradient-to-b from-transparent to-yellow-400/40" />
-        <span className="text-[10px] tracking-widest uppercase">Scroll</span>
-      </motion.div>
-    </motion.div>
-  </section>
-);
-
 /* ─────────────── FEATURE BADGES ─────────────── */
 const BADGES = Object.freeze([
-  { icon: Shield,   label: "Premium Quality" },
-  { icon: Truck,    label: "Fast Shipping"   },
-  { icon: Star,     label: "Limited Editions"},
-  { icon: Package,  label: "500+ Models"     },
+  { icon: Shield, label: "Premium Quality" },
+  { icon: Truck, label: "Fast Shipping" },
+  { icon: Star, label: "Limited Editions" },
+  { icon: Package, label: "500+ Models" },
 ]);
 
 const FeatureBadges = () => (
@@ -450,11 +122,11 @@ const FeatureBadges = () => (
 
 /* ─────────────── FEATURED CATEGORIES ─────────────── */
 const CATEGORIES = Object.freeze([
-  { name: "Die-Cast Cars",       desc: "1:18 to 1:64 scale precision models",  tag: "200+ models",  icon: "🚗" },
-  { name: "RC Racing Cars",      desc: "High-speed radio controlled racers",    tag: "50+ racers",   icon: "🏎️" },
-  { name: "Racing Tracks",       desc: "Modular track systems & loop sets",     tag: "New arrival",  icon: "🛣️" },
-  { name: "Collectible Edition", desc: "Museum-grade collector pieces",          tag: "Rare finds",   icon: "🏆" },
-  { name: "LED Light Kits",      desc: "Custom lighting for your builds",       tag: "Bestseller",   icon: "💡" },
+  { name: "Die-Cast Cars", desc: "1:18 to 1:64 scale precision models", tag: "200+ models", icon: "🚗" },
+  { name: "RC Racing Cars", desc: "High-speed radio controlled racers", tag: "50+ racers", icon: "🏎️" },
+  { name: "Racing Tracks", desc: "Modular track systems & loop sets", tag: "New arrival", icon: "🛣️" },
+  { name: "Collectible Edition", desc: "Museum-grade collector pieces", tag: "Rare finds", icon: "🏆" },
+  { name: "LED Light Kits", desc: "Custom lighting for your builds", tag: "Bestseller", icon: "💡" },
 ]);
 
 const CategoryCard = ({ cat, i, wide }) => (
@@ -696,7 +368,7 @@ const ProgressBar = () => {
 
       {/* Labels */}
       <div className="flex justify-between mt-3 text-[10px] text-gray-600 font-medium">
-        {["500 XP","1000 XP","1500 XP","2000 XP ✦"].map((l) => (
+        {["500 XP", "1000 XP", "1500 XP", "2000 XP ✦"].map((l) => (
           <span key={l}>{l}</span>
         ))}
       </div>
@@ -720,9 +392,9 @@ const ProgressBar = () => {
 
 /* ─────────────── GAME CARD ─────────────── */
 const GAMES = Object.freeze([
-  { name: "Mini Racing",     desc: "Race against real players in real-time",  reward: "+150 XP / race",  players: 284, emoji: "🏎️" },
-  { name: "Car Customizer",  desc: "Design your dream build and show it off", reward: "+80 XP / build",  players: 97,  emoji: "🎨" },
-  { name: "Spin & Win",      desc: "Daily spins for coins and exclusive drops",reward: "+50 XP / day",   players: 512, emoji: "🎰" },
+  { name: "Mini Racing", desc: "Race against real players in real-time", reward: "+150 XP / race", players: 284, emoji: "🏎️" },
+  { name: "Car Customizer", desc: "Design your dream build and show it off", reward: "+80 XP / build", players: 97, emoji: "🎨" },
+  { name: "Spin & Win", desc: "Daily spins for coins and exclusive drops", reward: "+50 XP / day", players: 512, emoji: "🎰" },
 ]);
 
 const GameCard = ({ game, i }) => {
@@ -818,9 +490,9 @@ const PlayAndWin = () => (
 
       {/* Stats */}
       <div className="grid grid-cols-3 gap-6 mb-14 max-w-2xl mx-auto">
-        <StatBox end={893}   suffix="+" label="Players Online"   icon={Users}      />
-        <StatBox end={12400} suffix="+" label="Club Members"     icon={Trophy}     />
-        <StatBox end={500}   suffix="K" label="XP Earned Today"  icon={TrendingUp} />
+        <StatBox end={893} suffix="+" label="Players Online" icon={Users} />
+        <StatBox end={12400} suffix="+" label="Club Members" icon={Trophy} />
+        <StatBox end={500} suffix="K" label="XP Earned Today" icon={TrendingUp} />
       </div>
 
       <div className="grid md:grid-cols-3 gap-6 mb-14">
@@ -1053,7 +725,7 @@ const LimitedDrop = () => {
 /* ─────────────── JOIN CLUB ─────────────── */
 const useEmailInput = () => {
   const [value, setValue] = useState("");
-  const [error, setError]   = useState("");
+  const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
 
   /* Sanitise: strip everything except valid email chars */
@@ -1191,57 +863,6 @@ const JoinClub = () => {
   );
 };
 
-/* ─────────────── FOOTER ─────────────── */
-const FOOTER_LINKS = Object.freeze({
-  "Quick Links": ["Shop", "New Arrivals", "Best Sellers"],
-  "Support":     ["Help Center", "Shipping Info", "Returns"],
-});
-
-const Footer = () => (
-  <footer className="bg-black py-16 px-6 border-t border-white/10" role="contentinfo">
-    <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-10 text-gray-400">
-      <div>
-        <div className="flex items-center gap-2 mb-4">
-          <div className="bg-yellow-400 text-black p-1.5 rounded-md" aria-hidden="true">
-            <Zap size={14} fill="black" />
-          </div>
-          <span className="text-lg font-black tracking-widest text-white">TORQON</span>
-        </div>
-        <p className="text-sm leading-relaxed">Premium automotive toys for collectors and racers.</p>
-      </div>
-
-      {Object.entries(FOOTER_LINKS).map(([title, items]) => (
-        <nav key={title} aria-label={title}>
-          <h4 className="text-white font-bold mb-4 text-sm tracking-wider">{title}</h4>
-          <ul className="space-y-2 text-sm">
-            {items.map((l) => (
-              <li key={l}>
-                <a
-                  href="#"
-                  onClick={(e) => e.preventDefault()}
-                  className="hover:text-yellow-400 transition-colors duration-150"
-                >
-                  {l}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      ))}
-
-      <div>
-        <h4 className="text-white font-bold mb-4 text-sm tracking-wider">Contact</h4>
-        {/* mailto: links are safe — no user-controlled data injected */}
-        <a href="mailto:support@torqon.com" className="text-sm hover:text-yellow-400 transition-colors">
-          support@torqon.com
-        </a>
-      </div>
-    </div>
-    <div className="text-center text-gray-700 mt-12 text-sm">
-      © {new Date().getFullYear()} TORQON. All rights reserved.
-    </div>
-  </footer>
-);
 
 /* ─────────────── DASHBOARD ─────────────── */
 const Dashboard = () => (
