@@ -1,1 +1,231 @@
 @import "tailwindcss";
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #050505;
+    color: #f5f5f5;
+}
+
+/* ─── Global Keyframes ─── */
+@keyframes ticker {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes pulseGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 30px 4px rgba(250, 204, 21, .18), 0 0 80px 8px rgba(250, 204, 21, .06)
+    }
+
+    50% {
+        box-shadow: 0 0 60px 10px rgba(250, 204, 21, .38), 0 0 140px 20px rgba(250, 204, 21, .14)
+    }
+}
+
+@keyframes barShine {
+
+    0%,
+    100% {
+        filter: brightness(1)
+    }
+
+    50% {
+        filter: brightness(1.5) drop-shadow(0 0 8px rgba(250, 204, 21, .9))
+    }
+}
+
+@keyframes dotBounce {
+
+    0%,
+    80%,
+    100% {
+        transform: translateY(0)
+    }
+
+    40% {
+        transform: translateY(-7px)
+    }
+}
+
+@keyframes flicker {
+
+    0%,
+    94%,
+    100% {
+        opacity: 1
+    }
+
+    95% {
+        opacity: .3
+    }
+
+    97% {
+        opacity: .8
+    }
+
+    99% {
+        opacity: .5
+    }
+}
+
+@keyframes scanline {
+    from {
+        transform: translateY(-100%)
+    }
+
+    to {
+        transform: translateY(700%)
+    }
+}
+
+@keyframes coinY {
+
+    0%,
+    100% {
+        transform: rotateY(0deg)
+    }
+
+    to {
+        transform: rotateY(360deg)
+    }
+}
+
+@keyframes rippleOut {
+    0% {
+        transform: scale(.7);
+        opacity: .9
+    }
+
+    100% {
+        transform: scale(2.8);
+        opacity: 0
+    }
+}
+
+@keyframes sweep {
+    0% {
+        left: -40%
+    }
+
+    100% {
+        left: 140%
+    }
+}
+
+@keyframes particleFade {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0)
+    }
+
+    20% {
+        opacity: 1
+    }
+
+    80% {
+        opacity: .6
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-60px) scale(1.4)
+    }
+}
+
+@keyframes spinSlow {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+@keyframes spinSlowRev {
+    to {
+        transform: rotate(-360deg)
+    }
+}
+
+@keyframes breathe {
+
+    0%,
+    100% {
+        transform: scale(1)
+    }
+
+    50% {
+        transform: scale(1.04)
+    }
+}
+
+@keyframes floatY {
+
+    0%,
+    100% {
+        transform: translateY(0px)
+    }
+
+    50% {
+        transform: translateY(-14px)
+    }
+}
+
+@keyframes gradMove {
+
+    0%,
+    100% {
+        background-position: 0% 50%
+    }
+
+    50% {
+        background-position: 100% 50%
+    }
+}
+
+/* ─── Animation Utility Classes ─── */
+.ticker-belt {
+    animation: ticker 28s linear infinite;
+}
+
+.pulse-glow {
+    animation: pulseGlow 2.4s ease-in-out infinite;
+}
+
+.bar-shine {
+    animation: barShine 2.2s ease-in-out infinite;
+}
+
+.flicker-el {
+    animation: flicker 4.5s ease-in-out infinite;
+}
+
+.spin-slow {
+    animation: spinSlow 18s linear infinite;
+}
+
+.spin-rev {
+    animation: spinSlowRev 12s linear infinite;
+}
+
+.breathe {
+    animation: breathe 4s ease-in-out infinite;
+}
+
+.float-y {
+    animation: floatY 3.8s ease-in-out infinite;
+}
+
+.grad-move {
+    background: linear-gradient(270deg, #facc15, #fbbf24, #ca8a04, #facc15);
+    background-size: 300% 300%;
+    animation: gradMove 4s ease-in-out infinite;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

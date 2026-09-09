@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Ignored presentation and generation scripts
+*.pptx
+xys.js
+xyz.js
+xzy.js
+

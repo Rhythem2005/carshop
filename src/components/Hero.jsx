@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { ArrowRight, Zap } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 /* ─────────────── CANVAS PARTICLE FIELD ─────────────── */
 const ParticleCanvas = () => {
@@ -180,81 +181,86 @@ const HeroEmblem = () => (
   </div>
 );
 
-const Hero = () => (
-  <section
-    className="relative flex flex-col items-center text-center px-6 pt-20 pb-24 overflow-hidden min-h-[92vh] justify-center"
-    aria-label="Hero section"
-  >
-    <ParticleCanvas />
-    <SpeedLines />
+const Hero = () => {
+  const navigate = useNavigate();
 
-    <HeroRing size={320} duration={22} reverse={false} opacity={0.20} dashed={false} />
-    <HeroRing size={500} duration={30} reverse={true} opacity={0.14} dashed={true} />
-    <HeroRing size={700} duration={40} reverse={false} opacity={0.09} dashed={false} />
-    <HeroRing size={900} duration={55} reverse={true} opacity={0.06} dashed={true} />
-
-    <div
-      aria-hidden="true"
-      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full pointer-events-none"
-      style={{ background: "radial-gradient(circle,rgba(250,204,21,0.1) 0%,transparent 70%)" }}
-    />
-
-    <motion.div
-      initial={{ opacity: 0, scale: 0.7 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.7, ease: "easeOut" }}
+  return (
+    <section
+      className="relative flex flex-col items-center text-center px-6 pt-20 pb-24 overflow-hidden min-h-[92vh] justify-center"
+      aria-label="Hero section"
     >
-      <HeroEmblem />
-    </motion.div>
+      <ParticleCanvas />
+      <SpeedLines />
 
-    <motion.div
-      initial={{ opacity: 0, y: 34 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.85, delay: 0.25 }}
-      className="relative z-10"
-    >
-      <span className="inline-block px-5 py-2 rounded-full border border-yellow-400/40 text-yellow-400 text-xs font-semibold tracking-widest uppercase mb-8">
-        Premium Automotive Collection
-      </span>
+      <HeroRing size={320} duration={22} reverse={false} opacity={0.20} dashed={false} />
+      <HeroRing size={500} duration={30} reverse={true} opacity={0.14} dashed={true} />
+      <HeroRing size={700} duration={40} reverse={false} opacity={0.09} dashed={false} />
+      <HeroRing size={900} duration={55} reverse={true} opacity={0.06} dashed={true} />
 
-      <h1 className="text-6xl md:text-8xl font-black leading-none tracking-tighter mb-6">
-        <span className="text-white">Drive Your</span>
-        <br />
-        <span className="grad-move">Imagination</span>
-      </h1>
-
-      <p className="text-gray-400 text-lg md:text-xl mb-12 max-w-xl mx-auto">
-        RC Racers · Die-Cast Collectors · Limited Drops
-      </p>
-
-      <div className="flex gap-4 flex-wrap justify-center">
-        <motion.button
-          whileHover={{ scale: 1.06 }}
-          whileTap={{ scale: 0.95 }}
-          className="px-8 py-4 rounded-xl bg-yellow-400 text-black font-bold text-sm tracking-wide hover:bg-yellow-300 transition-colors flex items-center gap-2"
-        >
-          Shop Now <ArrowRight size={16} />
-        </motion.button>
-        <motion.button
-          whileHover={{ scale: 1.06 }}
-          whileTap={{ scale: 0.95 }}
-          className="px-8 py-4 rounded-xl border border-yellow-400/50 text-yellow-400 font-bold text-sm tracking-wide hover:bg-yellow-400/10 transition-colors"
-        >
-          Play & Earn
-        </motion.button>
-      </div>
+      <div
+        aria-hidden="true"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full pointer-events-none"
+        style={{ background: "radial-gradient(circle,rgba(250,204,21,0.1) 0%,transparent 70%)" }}
+      />
 
       <motion.div
-        animate={{ y: [0, 8, 0] }}
-        transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-        className="mt-16 flex flex-col items-center gap-2 text-gray-600"
-        aria-hidden="true"
+        initial={{ opacity: 0, scale: 0.7 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.7, ease: "easeOut" }}
       >
-        <div className="w-px h-10 bg-gradient-to-b from-transparent to-yellow-400/40" />
-        <span className="text-[10px] tracking-widest uppercase">Scroll</span>
+        <HeroEmblem />
       </motion.div>
-    </motion.div>
-  </section>
-);
+
+      <motion.div
+        initial={{ opacity: 0, y: 34 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.85, delay: 0.25 }}
+        className="relative z-10"
+      >
+        <span className="inline-block px-5 py-2 rounded-full border border-yellow-400/40 text-yellow-400 text-xs font-semibold tracking-widest uppercase mb-8">
+          Gear Up. Gift Better.
+        </span>
+
+        <h1 className="text-6xl md:text-8xl font-black leading-none tracking-tighter mb-6">
+          <span className="text-white">Drive Your</span>
+          <br />
+          <span className="grad-move">Imagination</span>
+        </h1>
+
+        <p className="text-gray-400 text-lg md:text-xl mb-12 max-w-xl mx-auto">
+         · Limited Drops
+        </p>
+
+        <div className="flex gap-4 flex-wrap justify-center">
+          <motion.button
+            onClick={() => navigate('/shop')}
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.95 }}
+            className="px-8 py-4 rounded-xl bg-yellow-400 text-black font-bold text-sm tracking-wide hover:bg-yellow-300 transition-colors flex items-center gap-2"
+          >
+            Shop Now <ArrowRight size={16} />
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.95 }}
+            className="px-8 py-4 rounded-xl border border-yellow-400/50 text-yellow-400 font-bold text-sm tracking-wide hover:bg-yellow-400/10 transition-colors"
+          >
+            Play & Earn
+          </motion.button>
+        </div>
+
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+          className="mt-16 flex flex-col items-center gap-2 text-gray-600"
+          aria-hidden="true"
+        >
+          <div className="w-px h-10 bg-gradient-to-b from-transparent to-yellow-400/40" />
+          <span className="text-[10px] tracking-widest uppercase">Scroll</span>
+        </motion.div>
+      </motion.div>
+    </section>
+  );
+};
 
 export default Hero;
